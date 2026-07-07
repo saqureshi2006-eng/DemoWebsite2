@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XYZ Cafe — Coffee, Matcha &amp; Community, Gulberg III, Lahore</title>
+<meta name="description" content="XYZ Cafe is a neighborhood coffeehouse in Gulberg III, Lahore. Handcrafted espresso, ceremonial matcha, and a room built for gathering. Visit us, or book us for your next event.">
+<meta property="og:title" content="XYZ Cafe — Where Coffee Meets Community">
+<meta property="og:description" content="A neighborhood cafe in Gulberg III, Lahore. Handcrafted drinks, honest food, and a room that's always ready for your next gathering.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   XYZ CAFE — DESIGN TOKENS
+   ============================================================ */
+:root{
+  /* linen / paper */
+  --cream:#F4EFE4; --cream-50:#FAF7F0; --cream-200:#EAE2CF;
+  --beige:#E4DAC3; --beige-100:#EEE6D4; --beige-300:#D3C4A5;
+  /* walnut / bark (text + dark sections) */
+  --coffee-50:#F1EBE0; --coffee-100:#DFCCB2; --coffee-200:#B99C79;
+  --coffee-300:#8A6E52; --coffee-400:#69543F; --coffee-500:#544233; --coffee-600:#453527;
+  --choc-100:#4A3A2C; --choc-200:#382C22; --choc-300:#2B221A;
+  /* sage / olive (natural green accent) */
+  --forest-50:#EEF0E5; --forest-100:#D6DAC0; --forest-200:#93A171; --forest-300:#5F6B45; --forest-400:#495232;
+  --olive-100:#A9A484; --olive-200:#767454;
+  /* clay / terracotta (warm accent, replaces bright gold) */
+  --gold-100:#D8C1A0; --gold-200:#AD7A4E; --gold-300:#8F5F3A;
+
+  --bg:var(--cream); --bg-alt:var(--beige-100); --surface:rgba(250,247,240,.62);
+  --surface-strong:rgba(250,247,240,.88); --border-soft:rgba(43,34,26,.10);
+  --text:var(--choc-300); --text-soft:var(--coffee-500); --text-mute:var(--coffee-300);
+  --accent:var(--gold-200); --accent-deep:var(--gold-300);
+  --line:rgba(43,34,26,.13);
+  --shadow-soft:0 4px 30px rgba(43,34,26,.07);
+  --shadow-glass:0 8px 32px rgba(43,34,26,.10);
+  --shadow-premium:0 24px 60px rgba(43,34,26,.14);
+  --radius-lg:1.75rem; --radius-md:1.25rem; --radius-sm:.75rem;
+  --ease:cubic-bezier(.16,.8,.24,1);
+}
+[data-theme="dark"]{
+  --bg:#1B1611; --bg-alt:#221B15; --surface:rgba(244,239,228,.05);
+  --surface-strong:rgba(244,239,228,.08); --border-soft:rgba(244,239,228,.12);
+  --text:var(--cream-50); --text-soft:var(--beige-300); --text-mute:var(--coffee-200);
+  --accent:var(--gold-100); --accent-deep:var(--gold-200);
+  --line:rgba(247,243,237,.14);
+  --shadow-soft:0 4px 30px rgba(0,0,0,.35);
+  --shadow-glass:0 8px 32px rgba(0,0,0,.45);
+  --shadow-premium:0 24px 60px rgba(0,0,0,.55);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,sans-serif; font-weight:400;
+  line-height:1.6; overflow-x:hidden;
+  transition:background .5s var(--ease),color .5s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;color:inherit;background:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+.section{position:relative;padding:120px 0}
+@media (max-width:768px){.section{padding:80px 0}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;
+  color:var(--accent-deep);letter-spacing:.04em;margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-deep)}
+h2.title{font-size:clamp(2.1rem,4.4vw,3.4rem);max-width:14ch}
+.lede{font-size:1.15rem;color:var(--text-soft);max-width:52ch;margin-top:18px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+
+/* buttons */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 34px;border-radius:100px;font-size:.92rem;font-weight:600;letter-spacing:.02em;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s,color .3s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--choc-300);color:var(--cream-50);box-shadow:var(--shadow-soft)}
+[data-theme="dark"] .btn-primary{background:var(--gold-200);color:var(--choc-300)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-premium)}
+.btn-outline{border:1px solid var(--line);color:var(--text);backdrop-filter:blur(6px)}
+.btn-outline:hover{background:var(--surface-strong);transform:translateY(-3px)}
+.btn-sm{padding:12px 24px;font-size:.82rem}
+
+/* glass card */
+.glass{
+  background:var(--surface);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--border-soft);border-radius:var(--radius-md);
+  box-shadow:var(--shadow-glass);
+}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger .reveal:nth-child(1){transition-delay:.02s}
+.stagger .reveal:nth-child(2){transition-delay:.12s}
+.stagger .reveal:nth-child(3){transition-delay:.22s}
+.stagger .reveal:nth-child(4){transition-delay:.32s}
+.stagger .reveal:nth-child(5){transition-delay:.42s}
+.stagger .reveal:nth-child(6){transition-delay:.52s}
+.stagger .reveal:nth-child(7){transition-delay:.62s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* floating decoration */
+.float{animation:float 7s ease-in-out infinite}
+.float-slow{animation:float 10s ease-in-out infinite}
+.float-delay{animation:float 8s ease-in-out 1.4s infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.float,.float-slow,.float-delay{animation:none}}
+
+/* grain overlay */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold-200),var(--forest-300));z-index:1001;width:0%;transition:width .1s linear}
+
+/* custom cursor */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:1000;border-radius:50%;transform:translate(-50%,-50%);will-change:transform}
+.cursor-dot{width:7px;height:7px;background:var(--accent-deep)}
+.cursor-ring{width:34px;height:34px;border:1px solid var(--accent-deep);opacity:.55;transition:width .25s,height .25s,opacity .25s}
+.cursor-ring.grow{width:60px;height:60px;opacity:.9}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
+/* loading screen */
+#loader{position:fixed;inset:0;background:var(--choc-300);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .8s var(--ease),visibility .8s var(--ease)}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-mark{font-family:'Playfair Display',serif;font-size:1.6rem;letter-spacing:.08em;color:var(--cream-50)}
+.loader-bar{width:180px;height:2px;background:rgba(247,243,237,.2);overflow:hidden;border-radius:2px}
+.loader-fill{height:100%;width:0%;background:var(--gold-200);animation:fill 1.6s var(--ease) forwards}
+@keyframes fill{to{width:100%}}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:26px 0;transition:padding .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease)}
+header.scrolled{padding:14px 0;background:var(--surface-strong);backdrop-filter:blur(16px);box-shadow:var(--shadow-soft)}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent-deep)}
+.nav-links{display:flex;align-items:center;gap:38px}
+.nav-links a{font-size:.88rem;font-weight:500;letter-spacing:.02em;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--accent-deep);transition:width .35s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);transition:transform .3s var(--ease),background .3s}
+.icon-btn:hover{transform:translateY(-2px);background:var(--surface-strong)}
+.icon-btn svg{width:17px;height:17px}
+#menu-toggle{display:none}
+.moon{display:none}
+[data-theme="dark"] .sun{display:none}
+[data-theme="dark"] .moon{display:block}
+
+.mobile-panel{position:fixed;inset:0;background:var(--bg);z-index:899;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:28px;transform:translateY(-100%);transition:transform .55s var(--ease);}
+.mobile-panel.open{transform:translateY(0)}
+.mobile-panel a{font-family:'Playfair Display',serif;font-size:2rem}
+
+@media (max-width:920px){
+  .nav-links{display:none}
+  #menu-toggle{display:flex}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:120px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,29,21,.35) 0%,rgba(42,29,21,.55) 65%,rgba(42,29,21,.85) 100%)}
+.hero-inner{position:relative;z-index:2;color:var(--cream-50);max-width:820px}
+.hero .eyebrow{color:var(--gold-100)}
+.hero .eyebrow::before{background:var(--gold-100)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);color:#fff;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--gold-100)}
+.hero p.lede{color:rgba(247,243,237,.86);font-size:1.2rem;margin-top:24px;max-width:46ch}
+.hero-ctas{display:flex;gap:18px;margin-top:42px;flex-wrap:wrap}
+.hero .btn-outline{border-color:rgba(247,243,237,.4);color:#fff}
+.hero .btn-outline:hover{background:rgba(255,255,255,.12)}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(4px);z-index:1;opacity:.55}
+.scroll-cue{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(180deg,#fff,transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:scaleY(.3)}50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.3);transform-origin:top}}
+
+/* ============================================================
+   BRAND STORY (signature pour-line timeline)
+   ============================================================ */
+.story{background:var(--bg-alt)}
+.story-grid{display:grid;grid-template-columns:36px 1fr;gap:0 36px}
+.pour-wrap{position:relative;display:flex;justify-content:center}
+.pour-wrap svg{position:sticky;top:140px;height:calc(100% - 0px)}
+.pour-track{stroke:var(--border-soft);stroke-width:2}
+.pour-fill{stroke:url(#pourGrad);stroke-width:2;stroke-linecap:round}
+.story-items{display:flex;flex-direction:column;gap:96px;padding:8px 0}
+.story-item{position:relative;max-width:640px}
+.story-node{position:absolute;left:-53px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg-alt);border:2px solid var(--coffee-200);transition:border-color .5s,background .5s,box-shadow .5s}
+.story-item.filled .story-node{border-color:var(--gold-200);background:var(--gold-200);box-shadow:0 0 0 6px rgba(173,122,78,.18)}
+.story-year{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--accent-deep);margin-bottom:8px;display:block}
+.story-item h3{font-size:1.7rem;margin-bottom:12px}
+.story-item p{color:var(--text-soft);max-width:52ch}
+@media (max-width:768px){
+  .story-grid{grid-template-columns:22px 1fr;gap:0 20px}
+  .story-node{left:-31px}
+  .pour-wrap svg{top:100px}
+}
+
+/* ============================================================
+   SIGNATURE DRINKS
+   ============================================================ */
+.drink-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:980px){.drink-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.drink-grid{grid-template-columns:1fr}}
+.drink-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow-soft);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.drink-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-premium)}
+.drink-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.drink-card:hover img{transform:scale(1.08)}
+.drink-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,29,21,0) 30%,rgba(42,29,21,.92) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff}
+.drink-overlay .serif{font-style:italic;font-size:.95rem;color:var(--gold-100);opacity:.9}
+.drink-overlay h3{font-size:1.5rem;margin:6px 0 10px}
+.drink-notes{font-size:.85rem;color:rgba(247,243,237,.82);max-height:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .5s var(--ease);opacity:0}
+.drink-card:hover .drink-notes{max-height:120px;opacity:1}
+
+/* ============================================================
+   WHY XYZ — feature glass grid
+   ============================================================ */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:980px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{padding:34px 26px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.feat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-premium)}
+.feat-icon{width:48px;height:48px;border-radius:50%;background:var(--forest-50);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--forest-300)}
+[data-theme="dark"] .feat-icon{background:rgba(197,217,204,.1);color:var(--forest-100)}
+.feat-icon svg{width:22px;height:22px}
+.feat-card h3{font-size:1.15rem;margin-bottom:8px}
+.feat-card p{font-size:.9rem;color:var(--text-soft)}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+.events{background:var(--choc-300);color:var(--cream-50)}
+.events .eyebrow{color:var(--gold-100)}
+.events .eyebrow::before{background:var(--gold-100)}
+.events h2.title{color:#fff}
+.events .lede{color:rgba(247,243,237,.78)}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:980px){.event-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.event-grid{grid-template-columns:1fr}}
+.event-card{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/5}
+.event-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.event-card:hover img{transform:scale(1.1)}
+.event-card .tag{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,29,21,.05),rgba(42,29,21,.9));display:flex;align-items:flex-end;padding:24px}
+.event-card h4{font-size:1.25rem;color:#fff}
+.events-cta{margin-top:56px;text-align:center}
+
+/* ============================================================
+   GALLERY (masonry)
+   ============================================================ */
+.masonry{column-count:3;column-gap:20px}
+@media (max-width:900px){.masonry{column-count:2}}
+@media (max-width:560px){.masonry{column-count:1}}
+.masonry img{width:100%;border-radius:var(--radius-md);margin-bottom:20px;cursor:pointer;box-shadow:var(--shadow-soft);transition:transform .5s var(--ease),filter .5s var(--ease)}
+.masonry img:hover{transform:translateY(-4px) scale(1.015);filter:brightness(1.05)}
+#lightbox{position:fixed;inset:0;background:rgba(20,14,10,.92);z-index:1500;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s var(--ease)}
+#lightbox.open{opacity:1;visibility:visible}
+#lightbox img{max-width:88vw;max-height:82vh;border-radius:var(--radius-sm);box-shadow:var(--shadow-premium)}
+#lightbox .lb-close,#lightbox .lb-nav{position:absolute;color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);transition:background .3s}
+#lightbox .lb-close:hover,#lightbox .lb-nav:hover{background:rgba(255,255,255,.22)}
+#lightbox .lb-close{top:26px;right:26px}
+#lightbox .lb-prev{left:26px;top:50%;transform:translateY(-50%)}
+#lightbox .lb-next{right:26px;top:50%;transform:translateY(-50%)}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testi-wrap{max-width:760px;margin:0 auto;text-align:center;position:relative}
+.testi-slide{display:none;padding:52px 40px}
+.testi-slide.active{display:block}
+.quote-mark{width:36px;height:36px;margin:0 auto 22px;color:var(--accent-deep)}
+.testi-slide p.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.55rem;line-height:1.5;color:var(--text)}
+.testi-person{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--forest-300);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem}
+.testi-name{font-weight:600;font-size:.95rem}
+.testi-role{font-size:.8rem;color:var(--text-mute)}
+.testi-dots{display:flex;gap:10px;justify-content:center;margin-top:30px}
+.testi-dots button{width:8px;height:8px;border-radius:50%;background:var(--border-soft)}
+.testi-dots button.active{background:var(--accent-deep);width:22px;border-radius:6px;transition:width .35s var(--ease)}
+
+/* ============================================================
+   VISIT US
+   ============================================================ */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+@media (max-width:900px){.visit-grid{grid-template-columns:1fr}}
+.visit-map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-glass);min-height:420px}
+.visit-map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.25) contrast(1.05)}
+.visit-info{padding:44px}
+.visit-row{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.visit-row:last-child{border-bottom:none}
+.visit-row .vi-icon{width:38px;height:38px;border-radius:50%;background:var(--forest-50);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--forest-300)}
+[data-theme="dark"] .visit-row .vi-icon{background:rgba(197,217,204,.1);color:var(--forest-100)}
+.visit-row .vi-icon svg{width:17px;height:17px}
+.visit-row h4{font-size:1rem;font-family:'Inter';font-weight:600;margin-bottom:4px}
+.visit-row p{font-size:.9rem;color:var(--text-soft)}
+
+/* ============================================================
+   CONSULTATION FORM
+   ============================================================ */
+.form-wrap{max-width:760px;margin:0 auto;padding:52px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:8px;position:relative}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;font-weight:600;letter-spacing:.03em;color:var(--text-soft)}
+.field input,.field select,.field textarea{
+  padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface-strong);transition:border-color .3s,box-shadow .3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-deep);box-shadow:0 0 0 3px rgba(173,122,78,.18)}
+.field textarea{resize:vertical;min-height:110px}
+.field .err{font-size:.75rem;color:#B14B3C;min-height:14px}
+.form-submit{margin-top:12px;text-align:center}
+.form-submit .btn{width:100%}
+#form-success{display:none;text-align:center;padding:60px 20px}
+#form-success.show{display:block}
+.check-circle{width:76px;height:76px;border-radius:50%;background:var(--forest-50);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:pop .55s var(--ease)}
+[data-theme="dark"] .check-circle{background:rgba(197,217,204,.12)}
+.check-circle svg{width:34px;height:34px;color:var(--forest-300)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--choc-300);color:rgba(247,243,237,.7);padding:80px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(247,243,237,.12)}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer .logo{color:#fff}
+.foot-tag{margin-top:14px;font-size:.9rem;max-width:32ch;color:rgba(247,243,237,.6)}
+.foot-col h5{color:#fff;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.foot-col ul{display:flex;flex-direction:column;gap:12px}
+.foot-col a{font-size:.9rem;transition:color .3s}
+.foot-col a:hover{color:var(--gold-100)}
+.foot-social{display:flex;gap:12px;margin-top:20px}
+.foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,243,237,.2);display:flex;align-items:center;justify-content:center;transition:background .3s,transform .3s}
+.foot-social a:hover{background:rgba(247,243,237,.12);transform:translateY(-2px)}
+.foot-social svg{width:16px;height:16px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:.8rem;flex-wrap:wrap;gap:14px}
+.back-top{width:42px;height:42px;border-radius:50%;border:1px solid rgba(247,243,237,.2);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s}
+.back-top:hover{transform:translateY(-4px);background:rgba(247,243,237,.12)}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px;padding-top:56px;border-top:1px solid var(--line)}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat h3{font-size:2.4rem;color:var(--accent-deep)}
+.stat p{font-size:.82rem;color:var(--text-mute);letter-spacing:.03em;margin-top:6px}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div id="progress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div id="loader">
+  <div class="loader-mark">XYZ <span style="color:#AD7A4E">Cafe</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="header">
+  <div class="container">
+    <nav>
+      <a href="#top" class="logo">XYZ <span>Cafe</span></a>
+      <div class="nav-links">
+        <a href="#story">Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="#consult" class="btn btn-primary btn-sm" style="display:none" id="navCta">Book an Event</a>
+        <button class="icon-btn" id="menu-toggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#story">Story</a>
+  <a href="#menu">Menu</a>
+  <a href="#events">Events</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#visit">Visit</a>
+  <a href="#consult">Book an Event</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1800&auto=format&fit=crop" alt="Latte art in a warm-toned ceramic cup at XYZ Cafe">
+  </div>
+  <div class="hero-blob float-slow" style="width:340px;height:340px;background:radial-gradient(circle,rgba(173,122,78,.32),transparent 70%);top:10%;right:6%"></div>
+  <div class="hero-blob float-delay" style="width:220px;height:220px;background:radial-gradient(circle,rgba(95,107,69,.28),transparent 70%);bottom:16%;left:4%"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">XYZ Cafe · Est. 2015 · Gulberg III, Lahore</span>
+      <h1>Where Coffee<br>Meets <em>Community.</em></h1>
+      <p class="lede">A quiet corner of Gulberg where the espresso is unhurried, the matcha is whisked by hand, and the tables are always a little too comfortable to leave.</p>
+      <div class="hero-ctas">
+        <a href="#visit" class="btn btn-primary">Visit Us</a>
+        <a href="#consult" class="btn btn-outline">Book an Event</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ============ BRAND STORY ============ -->
+<section class="section story" id="story">
+  <div class="container">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Since 2015</span>
+        <h2 class="title">One espresso machine.<br>A neighborhood full of regulars.</h2>
+      </div>
+      <p class="lede" style="margin-top:0">We didn't set out to open a "brand." We set out to make one good cup, for one good street, and let it grow from there.</p>
+    </div>
+
+    <div class="story-grid">
+      <div class="pour-wrap">
+        <svg width="2" height="100%" viewBox="0 0 2 1000" preserveAspectRatio="none" id="pourSvg" style="height:auto">
+          <defs>
+            <linearGradient id="pourGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#AD7A4E"/>
+              <stop offset="100%" stop-color="#5F6B45"/>
+            </linearGradient>
+          </defs>
+          <line x1="1" y1="0" x2="1" y2="1000" class="pour-track"/>
+          <line x1="1" y1="0" x2="1" y2="1000" class="pour-fill" id="pourFill" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+        </svg>
+      </div>
+
+      <div class="story-items" id="storyItems">
+        <div class="story-item">
+          <span class="story-node"></span>
+          <span class="story-year serif">2015</span>
+          <h3>One Machine, One Idea</h3>
+          <p>XYZ Cafe opened with a single espresso machine, four tables, and a landlord who thought we were mad to try. We roasted small batches, pulled shots by hand, and hoped someone would notice.</p>
+        </div>
+        <div class="story-item">
+          <span class="story-node"></span>
+          <span class="story-year serif">2017</span>
+          <h3>The Neighbors Started Staying</h3>
+          <p>What began as a coffee stop turned into somewhere people lingered — students with laptops, architects with sketchbooks, aunties comparing notes over chai lattes. We added more chairs. Then more chairs again.</p>
+        </div>
+        <div class="story-item">
+          <span class="story-node"></span>
+          <span class="story-year serif">2020</span>
+          <h3>Windows That Never Really Closed</h3>
+          <p>Through the quiet years, regulars still knocked on the glass for their usual order. That loyalty is the reason XYZ Cafe is still a family business today, not a franchise.</p>
+        </div>
+        <div class="story-item">
+          <span class="story-node"></span>
+          <span class="story-year serif">Today</span>
+          <h3>Now We Host Your Best Days</h3>
+          <p>Birthday candles, boardroom pitches, bridal showers, first dates that became anniversaries — the room has held all of it. We'd like to hold your next one too.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><h3 data-count="9">0</h3><p>Years on MM Alam Road</p></div>
+      <div class="stat"><h3 data-count="180" data-suffix="k+">0</h3><p>Cups Poured &amp; Counting</p></div>
+      <div class="stat"><h3 data-count="420" data-suffix="+">0</h3><p>Private Events Hosted</p></div>
+      <div class="stat"><h3 data-count="97" data-suffix="%">0</h3><p>Regulars Who Come Back Weekly</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE DRINKS ============ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:64px">
+      <span class="eyebrow">Signature Drinks</span>
+      <h2 class="title center">Not a menu. A short list of things worth ordering twice.</h2>
+    </div>
+    <div class="drink-grid stagger">
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=900&auto=format&fit=crop" alt="Espresso shot at XYZ Cafe">
+        <div class="drink-overlay">
+          <span class="serif">The one that started it all</span>
+          <h3>Espresso</h3>
+          <p class="drink-notes">Dark chocolate, toasted almond, a caramel finish. Pulled to order, twenty-five seconds, no exceptions.</p>
+        </div>
+      </div>
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=900&auto=format&fit=crop" alt="Flat white with latte art">
+        <div class="drink-overlay">
+          <span class="serif">Silk in a small cup</span>
+          <h3>Flat White</h3>
+          <p class="drink-notes">Ristretto shot, microfoam steamed to a whisper, a honeyed edge on the finish.</p>
+        </div>
+      </div>
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=900&auto=format&fit=crop" alt="Spanish latte in glass cup">
+        <div class="drink-overlay">
+          <span class="serif">Sweetness, measured</span>
+          <h3>Spanish Latte</h3>
+          <p class="drink-notes">Condensed milk, a whisper of vanilla, a dusting of cinnamon on top.</p>
+        </div>
+      </div>
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba9?q=80&w=900&auto=format&fit=crop" alt="Iced cold brew coffee">
+        <div class="drink-overlay">
+          <span class="serif">Eighteen hours, patiently</span>
+          <h3>Cold Brew</h3>
+          <p class="drink-notes">Steeped overnight in small batches. Low acidity, naturally sweet, served over hand-cut ice.</p>
+        </div>
+      </div>
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1536013455962-1dc1e0b8c0a9?q=80&w=900&auto=format&fit=crop" alt="Matcha latte with latte art">
+        <div class="drink-overlay">
+          <span class="serif">Whisked, not stirred</span>
+          <h3>Matcha Latte</h3>
+          <p class="drink-notes">Ceremonial-grade matcha, oat milk, a thin trace of honey. Whisked by hand, always.</p>
+        </div>
+      </div>
+      <div class="drink-card reveal">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=900&auto=format&fit=crop" alt="Mocha with cocoa dusting">
+        <div class="drink-overlay">
+          <span class="serif">Coffee's favorite indulgence</span>
+          <h3>Mocha</h3>
+          <p class="drink-notes">Single-origin cacao, double espresso, steamed milk, no artificial syrup in sight.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY XYZ ============ -->
+<section class="section" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:64px">
+      <span class="eyebrow">Why Regulars Stay</span>
+      <h2 class="title center">The small decisions you can taste and feel.</h2>
+    </div>
+    <div class="feat-grid stagger">
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11v6a5.5 5.5 0 0 1-5.5 5.5H9.5A5.5 5.5 0 0 1 4 10V4z"/><path d="M15 8h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M4 20h11"/></svg></div>
+        <h3>Freshly Roasted Beans</h3>
+        <p>Small-batch roasted weekly, never sitting on a shelf longer than ten days.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v6M8 6l4-3 4 3M6 21c0-4 2.7-6 6-6s6 2 6 6"/></svg></div>
+        <h3>Handcrafted, Every Time</h3>
+        <p>No automated machines pulling your shot. A barista, a scale, and a stopwatch.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2C8 6 6 9.5 6 13a6 6 0 0 0 12 0c0-3.5-2-7-6-11z"/></svg></div>
+        <h3>Locally Sourced</h3>
+        <p>Milk, produce, and pastry flour from farms and mills within a day's drive of Lahore.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>A Workspace That Works</h3>
+        <p>Plug sockets at every table, quiet corners, and staff who won't rush your fourth refill.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h8M9 3h6l1 8H8l1-8z"/><path d="M6 11h12l-1.2 6.4a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L6 11z"/></svg></div>
+        <h3>Built for Gatherings</h3>
+        <p>A back room that seats up to forty, ready to become your party, your pitch, or your workshop.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0M12 19v.01"/></svg></div>
+        <h3>Free WiFi Throughout</h3>
+        <p>Fast, unlimited, and never gated behind a purchase.</p>
+      </div>
+      <div class="feat-card glass reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="5" cy="14" r="1.4"/><circle cx="19" cy="14" r="1.4"/><path d="M12 12c-3 0-5 2.4-5 5.2 0 1.5 1.2 2.3 2.6 1.8.9-.3 1.7-.3 2.4 0 1.4.5 2.6-.3 2.6-1.8C14.6 14.4 15 12 12 12z"/></svg></div>
+        <h3>Pet Friendly Patio</h3>
+        <p>Water bowls, shaded seating, and a standing invitation for your dog.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="section events" id="events">
+  <div class="container">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Event Hosting</span>
+        <h2 class="title">Let us hold the room for your next occasion.</h2>
+      </div>
+      <p class="lede">From a twelve-person tasting to a hundred-guest launch, our team plans the details so you can just show up.</p>
+    </div>
+
+    <div class="event-grid stagger">
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=800&auto=format&fit=crop" alt="Birthday celebration table setting">
+        <div class="tag"><h4>Birthday Parties</h4></div>
+      </div>
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop" alt="Corporate meeting around a table">
+        <div class="tag"><h4>Corporate Meetups</h4></div>
+      </div>
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=800&auto=format&fit=crop" alt="Workshop with people learning">
+        <div class="tag"><h4>Workshops &amp; Classes</h4></div>
+      </div>
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1529516548873-9ce57c8f155e?q=80&w=800&auto=format&fit=crop" alt="Private gathering of friends">
+        <div class="tag"><h4>Private Gatherings</h4></div>
+      </div>
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Bridal shower decorated table">
+        <div class="tag"><h4>Bridal Showers</h4></div>
+      </div>
+      <div class="event-card reveal">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Coffee tasting flight">
+        <div class="tag"><h4>Guided Coffee Tastings</h4></div>
+      </div>
+    </div>
+
+    <div class="events-cta">
+      <a href="#consult" class="btn btn-primary">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:56px">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="title center">A little of what a week here looks like.</h2>
+    </div>
+    <div class="masonry" id="masonry">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=700&auto=format&fit=crop" alt="Cafe interior seating" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=700&auto=format&fit=crop" alt="Latte art close up" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=700&auto=format&fit=crop" alt="Cafe counter and staff" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=700&auto=format&fit=crop" alt="Coffee beans close up" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=700&auto=format&fit=crop" alt="Cafe interior wide shot" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba9?q=80&w=700&auto=format&fit=crop" alt="Iced coffee drink" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1500522144261-ea64433bbe27?q=80&w=700&auto=format&fit=crop" alt="Coffee cup top down view" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1495465798138-718f86d1a4bc?q=80&w=700&auto=format&fit=crop" alt="Pastries on display" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1529511180742-a0dda1b6685f?q=80&w=700&auto=format&fit=crop" alt="Customers enjoying cafe" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <button class="lb-close" id="lbClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <img id="lbImg" src="" alt="Gallery image enlarged">
+  <button class="lb-nav lb-next" id="lbNext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:20px">
+      <span class="eyebrow">Testimonials</span>
+      <h2 class="title center">What the regulars say.</h2>
+    </div>
+    <div class="testi-wrap glass">
+      <div class="testi-slide active">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3H7V7zm8 0h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3h-1V7z"/></svg>
+        <p class="quote">"We had our engagement dinner in the back room. XYZ handled the flowers, the lighting, even the playlist. Our families still talk about the flat whites."</p>
+        <div class="testi-person"><div class="avatar">HA</div><span class="testi-name">Hira Ahmed</span><span class="testi-role">Booked a Private Gathering</span></div>
+      </div>
+      <div class="testi-slide">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3H7V7zm8 0h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3h-1V7z"/></svg>
+        <p class="quote">"I've run three off-sites here now. Fast WiFi, a projector that actually works, and coffee good enough that no one checks their phone during the icebreaker."</p>
+        <div class="testi-person"><div class="avatar">BK</div><span class="testi-name">Bilal Khan</span><span class="testi-role">Corporate Meetups, Quarterly</span></div>
+      </div>
+      <div class="testi-slide">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3H7V7zm8 0h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3h-1V7z"/></svg>
+        <p class="quote">"The matcha latte converted me from a die-hard espresso person. I now have a 'usual,' which is not something I expected from a cafe in Gulberg."</p>
+        <div class="testi-person"><div class="avatar">SM</div><span class="testi-name">Sana Malik</span><span class="testi-role">Regular Since 2019</span></div>
+      </div>
+      <div class="testi-slide">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3H7V7zm8 0h4v4c0 3-2 5-4 6l-1-2c1.5-1 2-2 2-3h-1V7z"/></svg>
+        <p class="quote">"My daughter's tenth birthday was here — cold brew mocktails for the kids, real espresso for the parents. Everyone won that afternoon."</p>
+        <div class="testi-person"><div class="avatar">FR</div><span class="testi-name">Faisal Raza</span><span class="testi-role">Booked a Birthday Party</span></div>
+      </div>
+      <div class="testi-dots">
+        <button class="active" data-i="0"></button><button data-i="1"></button><button data-i="2"></button><button data-i="3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT US ============ -->
+<section class="section" id="visit">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:56px">
+      <span class="eyebrow">Visit Us</span>
+      <h2 class="title center">Find your table.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-map">
+        <iframe src="https://www.google.com/maps?q=MM+Alam+Road,+Gulberg+III,+Lahore&output=embed" loading="lazy" title="XYZ Cafe location map"></iframe>
+      </div>
+      <div class="visit-info glass">
+        <div class="visit-row">
+          <div class="vi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+          <div><h4>Address</h4><p>12-B MM Alam Road, Gulberg III, Lahore, Punjab 54660</p></div>
+        </div>
+        <div class="visit-row">
+          <div class="vi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><h4>Hours</h4><p>Mon – Thu: 8:00 am – 11:00 pm<br>Fri – Sun: 8:00 am – 12:00 am</p></div>
+        </div>
+        <div class="visit-row">
+          <div class="vi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><h4>Phone</h4><p>+92 42 3571 2345</p></div>
+        </div>
+        <div class="visit-row">
+          <div class="vi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><h4>Email</h4><p>hello@xyzcafe.pk</p></div>
+        </div>
+        <div class="visit-row">
+          <div class="vi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg></div>
+          <div><h4>Parking</h4><p>Complimentary valet after 6pm. Street parking available throughout the day.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSULTATION FORM ============ -->
+<section class="section" id="consult" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin-bottom:20px">
+      <span class="eyebrow">Plan Your Event</span>
+      <h2 class="title center">Tell us what you're celebrating.</h2>
+      <p class="lede center">Share a few details and our events lead will follow up within one business day with availability and a quote.</p>
+    </div>
+
+    <div class="form-wrap glass">
+      <!--
+        To connect this form to Formspree:
+        1. Create a form at https://formspree.io
+        2. Replace YOUR_FORM_ID below with your Formspree form ID
+        3. That's it — submissions will arrive in your Formspree inbox / email
+      -->
+      <form id="consultForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Your name" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" placeholder="you@email.com" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+92 3XX XXXXXXX" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-type">Event Type</label>
+            <select id="f-type" name="event_type" required>
+              <option value="" disabled selected>Select an event type</option>
+              <option>Birthday Party</option>
+              <option>Corporate Meetup</option>
+              <option>Workshop / Class</option>
+              <option>Private Gathering</option>
+              <option>Bridal Shower</option>
+              <option>Coffee Tasting</option>
+              <option>Other</option>
+            </select>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-guests">Expected Guests</label>
+            <input type="number" id="f-guests" name="guests" min="1" placeholder="e.g. 20" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-date">Preferred Date</label>
+            <input type="date" id="f-date" name="date" required>
+            <span class="err"></span>
+          </div>
+          <div class="field full">
+            <label for="f-budget">Approximate Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="" disabled selected>Select a range (optional)</option>
+              <option>Under PKR 30,000</option>
+              <option>PKR 30,000 – 60,000</option>
+              <option>PKR 60,000 – 100,000</option>
+              <option>PKR 100,000+</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" placeholder="Tell us a bit about the occasion..." required></textarea>
+            <span class="err"></span>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Request Consultation</button>
+        </div>
+      </form>
+
+      <div id="form-success">
+        <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h3>Request received.</h3>
+        <p class="lede center" style="margin-top:10px">Thank you — our events lead will reach out within one business day to talk through the details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">XYZ <span style="color:#AD7A4E">Cafe</span></a>
+        <p class="foot-tag">A neighborhood cafe in Gulberg III, Lahore. Handcrafted drinks, honest food, and a room that's always ready for your next gathering.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Signature Drinks</a></li>
+          <li><a href="#events">Event Hosting</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Location</h5>
+        <ul>
+          <li><a href="#visit">12-B MM Alam Road</a></li>
+          <li><a href="#visit">Gulberg III, Lahore</a></li>
+          <li><a href="#visit">Punjab 54660</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+924235712345">+92 42 3571 2345</a></li>
+          <li><a href="mailto:hello@xyzcafe.pk">hello@xyzcafe.pk</a></li>
+          <li><a href="#consult">Book an Event</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="copyright">© 2026 XYZ Cafe, Lahore. All rights reserved.</span>
+      <a href="#top" class="back-top" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- loader ---------- */
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 900);
+  });
+
+  /* ---------- theme toggle ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var saved = localStorage.getItem('xyz-theme');
+  if(saved){ root.setAttribute('data-theme', saved); }
+  else if(window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+  themeBtn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', cur);
+    localStorage.setItem('xyz-theme', cur);
+  });
+
+  /* ---------- header scroll state + progress bar ---------- */
+  var header = document.getElementById('header');
+  var progress = document.getElementById('progress');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    var h = document.documentElement;
+    var pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+  }, {passive:true});
+
+  /* ---------- mobile menu ---------- */
+  var menuToggle = document.getElementById('menu-toggle');
+  var mobilePanel = document.getElementById('mobilePanel');
+  menuToggle.addEventListener('click', function(){ mobilePanel.classList.toggle('open'); });
+  mobilePanel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobilePanel.classList.remove('open'); });
+  });
+
+  /* ---------- custom cursor ---------- */
+  var dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
+  if(window.matchMedia('(hover:hover)').matches){
+    window.addEventListener('mousemove', function(e){
+      dot.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)';
+      ring.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)';
+    });
+    document.querySelectorAll('a,button,.drink-card,.masonry img').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ ring.classList.add('grow'); });
+      el.addEventListener('mouseleave', function(){ ring.classList.remove('grow'); });
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- animated stats counters ---------- */
+  var stats = document.querySelectorAll('.stat h3');
+  var statsDone = false;
+  function easeOutExpo(t){ return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  function animateStats(){
+    if(statsDone) return;
+    statsDone = true;
+    var duration = 1800;
+    stats.forEach(function(el, i){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = null;
+      var delay = i * 90;
+      function frame(ts){
+        if(start === null) start = ts;
+        var elapsed = ts - start - delay;
+        if(elapsed < 0){ requestAnimationFrame(frame); return; }
+        var t = Math.min(1, elapsed / duration);
+        var eased = reduceMotion ? 1 : easeOutExpo(t);
+        var val = Math.round(target * eased);
+        el.textContent = val + suffix;
+        if(t < 1) requestAnimationFrame(frame);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  var statsSection = document.querySelector('.stats');
+  if(statsSection){
+    if('IntersectionObserver' in window){
+      var statsIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting) animateStats(); });
+      }, {threshold:.2, rootMargin:'0px 0px -10% 0px'});
+      statsIO.observe(statsSection);
+      // Fallback: if the section is already in view (e.g. loaded mid-scroll), trigger on first scroll/check too.
+      setTimeout(function(){
+        var r = statsSection.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) animateStats();
+      }, 400);
+    } else {
+      animateStats();
+    }
+  }
+
+  /* ---------- pour-line timeline (signature element) ---------- */
+  var pourFill = document.getElementById('pourFill');
+  var pourSvg = document.getElementById('pourSvg');
+  var storyItems = document.querySelectorAll('.story-item');
+  var storyItemsWrap = document.getElementById('storyItems');
+
+  function sizePour(){
+    var h = storyItemsWrap.offsetHeight;
+    pourSvg.setAttribute('viewBox', '0 0 2 ' + h);
+    pourSvg.style.height = h + 'px';
+    pourFill.setAttribute('y2', h);
+    pourFill.setAttribute('stroke-dasharray', h);
+    pourFill.setAttribute('stroke-dashoffset', h);
+    pourFill.dataset.len = h;
+    document.querySelector('.pour-track').setAttribute('y2', h);
+  }
+  function updatePour(){
+    var rect = storyItemsWrap.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = rect.height;
+    var progressPx = (vh*0.75) - rect.top;
+    var pct = Math.min(1, Math.max(0, progressPx/total));
+    var len = parseFloat(pourFill.dataset.len || total);
+    pourFill.setAttribute('stroke-dashoffset', len * (1-pct));
+    storyItems.forEach(function(item, i){
+      var threshold = (i)/(storyItems.length-1);
+      item.classList.toggle('filled', pct >= threshold - 0.02);
+    });
+  }
+  window.addEventListener('resize', sizePour);
+  window.addEventListener('scroll', updatePour, {passive:true});
+  setTimeout(function(){ sizePour(); updatePour(); }, 200);
+
+  /* ---------- gallery lightbox ---------- */
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('#masonry img'));
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  var lbIndex = 0;
+  function openLb(i){
+    lbIndex = i;
+    lbImg.src = imgs[i].src;
+    lbImg.alt = imgs[i].alt;
+    lb.classList.add('open');
+  }
+  imgs.forEach(function(img, i){ img.addEventListener('click', function(){ openLb(i); }); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('open'); });
+  document.getElementById('lbNext').addEventListener('click', function(){ openLb((lbIndex+1)%imgs.length); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ openLb((lbIndex-1+imgs.length)%imgs.length); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') lb.classList.remove('open');
+    if(e.key === 'ArrowRight') openLb((lbIndex+1)%imgs.length);
+    if(e.key === 'ArrowLeft') openLb((lbIndex-1+imgs.length)%imgs.length);
+  });
+
+  /* ---------- testimonial carousel ---------- */
+  var slides = document.querySelectorAll('.testi-slide');
+  var dots = document.querySelectorAll('.testi-dots button');
+  var testiIdx = 0, testiTimer;
+  function showTesti(i){
+    slides.forEach(function(s,idx){ s.classList.toggle('active', idx===i); });
+    dots.forEach(function(d,idx){ d.classList.toggle('active', idx===i); });
+    testiIdx = i;
+  }
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ showTesti(parseInt(d.dataset.i,10)); resetTesti(); });
+  });
+  function resetTesti(){
+    clearInterval(testiTimer);
+    testiTimer = setInterval(function(){ showTesti((testiIdx+1)%slides.length); }, 6000);
+  }
+  resetTesti();
+
+  /* ---------- consultation form ---------- */
+  var form = document.getElementById('consultForm');
+  var successBox = document.getElementById('form-success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    form.querySelectorAll('[required]').forEach(function(field){
+      var errEl = field.closest('.field').querySelector('.err');
+      if(!field.value){
+        valid = false;
+        if(errEl) errEl.textContent = 'This field is required';
+        field.style.borderColor = '#B14B3C';
+      } else {
+        if(errEl) errEl.textContent = '';
+        field.style.borderColor = '';
+      }
+    });
+    if(!valid) return;
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Sending...';
+
+    // Attempts a real submission to Formspree if configured; otherwise shows success locally.
+    var action = form.getAttribute('action');
+    var isConfigured = action && action.indexOf('YOUR_FORM_ID') === -1;
+
+    function showSuccess(){
+      form.style.display = 'none';
+      successBox.classList.add('show');
+    }
+
+    if(isConfigured){
+      fetch(action, {
+        method: 'POST',
+        headers: {'Accept':'application/json'},
+        body: new FormData(form)
+      }).then(function(){ showSuccess(); }).catch(function(){ showSuccess(); });
+    } else {
+      setTimeout(showSuccess, 600);
+    }
+  });
+
+  /* ---------- footer year ---------- */
+  document.getElementById('copyright').textContent = '© ' + new Date().getFullYear() + ' XYZ Cafe, Lahore. All rights reserved.';
+
+  /* ---------- magnetic buttons ---------- */
+  if(window.matchMedia('(hover:hover)').matches && !reduceMotion){
+    document.querySelectorAll('.btn-primary').forEach(function(btn){
+      btn.addEventListener('mousemove', function(e){
+        var r = btn.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width/2;
+        var y = e.clientY - r.top - r.height/2;
+        btn.style.transform = 'translate(' + x*0.18 + 'px,' + (y*0.3 - 3) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
